@@ -47,50 +47,56 @@
       let bt;
       let sk;
 for (let x=bustart; x<=(buend); x++){ 
-        
-
-if (myResults[x-1][2]=="1"){
+    
+var resultIN = checkFileExists("/resfiles/" + myResults[x-1][1]);  
+if (resultIN == false){
 bt="butn".concat(x);
 document.getElementById(bt).style.backgroundColor="lightgray";
-
 document.getElementById(bt).style.color="darkgray";
-} 
+
+}else{
+bt="butn".concat(x);
+document.getElementById(bt).style.backgroundColor="blue";
+document.getElementById(bt).style.color="white";
 }
+}
+
 for (let x=bustart; x<=(buend); x++){ 
         
      let z="butn".concat(x);
      
      let y=document.getElementById(z);
-     
-     y.addEventListener("click",function(e){  
     
+     y.addEventListener("click",function(e){  
+   
      fileCalc(y.innerText);
-
+    
      ldfle();
+    clrFunction();
+     
      });
+  
 }
        
     function fileCalc(lbl){
       for (let i=(bustart); i<=(buend); i++){  
               
-        if (lbl==myResults[i-1][0])
-     
-            if (myResults[i-1][2]=="0"){
+            if (myResults[i-1][0]==lbl){
             sk=myResults[i-1][1];
             sk="resfiles/"+sk;
             }
             else{
-             if (myResults[i-1][2]=="1"){
-               sk="resfiles/Ranks.html";
+            sk="resfiles/Ranks.html";
             }
-            }
+           console.log ("Selected file: " + sk);
           }
 
        return sk; 
-  }
+      }
+
   function ldfle(){
        const targetEl=document.querySelector(".target");
-      
+      console.log ("Loading file: "+sk);
        fetch(sk)
        
            .then(res => {
@@ -103,7 +109,20 @@ for (let x=bustart; x<=(buend); x++){
        });
        }
        
-      
+  function checkFileExists(urlToFile) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('HEAD', urlToFile, false);
+    xhr.send();
+    if (xhr.status == "404") {
+        return false;
+    } else {
+        return true;
+      }
+ 
+  } 
+function clrFunction(){
+   console.clear();
+}
        </script>
 
 </body>
