@@ -48,11 +48,11 @@
       let sk;
 for (let x=bustart; x<=(buend); x++){ 
     
-var resultIN = checkFileExists("/https://github.com/andydick1947/Llantonian/blob/main/resfiles/" + myResults[x-1][1]);  
+var resultIN = checkFileExists("/https://github.com/andydick1947/Llantonian/resfiles/" + myResults[x-1][1]);  
 if (resultIN == false){
 bt="butn".concat(x);
 document.getElementById(bt).style.backgroundColor="lightgray";
-document.getElementById(bt).style.color="darkgray";
+document.getElementById(bt).style.color="darkgray"
 
 }else{
 bt="butn".concat(x);
